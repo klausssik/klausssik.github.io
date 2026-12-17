@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VovanDoubleR — обо мне</title>
+  <meta name="description" content="Личная страница VovanDoubleR: ссылки и музыка.">
+  <meta name="theme-color" content="#0b0506">
+
+  <!-- Превью ссылки в Telegram / Discord и т.п. (редактируется здесь, вручную) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="VovanDoubleR — обо мне">
+  <meta property="og:description" content="Личная страница VovanDoubleR: ссылки и музыка.">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Фон: размытые цветные пятна + зерно -->
+  <div class="bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <div class="grain"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span id="brand-name">nickname</span>
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#about" data-nav="about">Обо мне</a>
+        <a href="#links" data-nav="links">Ссылки</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+
+    <!-- ===== ОБО МНЕ ===== -->
+    <section id="about" class="card hero reveal">
+      <div class="hero-top">
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <span class="status-dot" id="status-dot" title="онлайн"></span>
+        </div>
+        <div class="hero-id">
+          <div class="status-pill" id="status">…</div>
+          <h1 id="name">…</h1>
+          <div class="username" id="username"></div>
+        </div>
+      </div>
+
+      <div class="bio" id="bio"></div>
+      <div class="facts" id="facts"></div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#links">Мои ссылки</a>
+        <button class="btn" id="share-btn" type="button">Поделиться страницей</button>
+      </div>
+    </section>
+
+    <!-- ===== МУЗЫКА ===== -->
+    <section class="card player reveal" id="music" hidden aria-label="Музыкальный плеер">
+      <div class="player-top">
+        <div class="player-art" id="player-art" aria-hidden="true">
+          <div class="eq"><i></i><i></i><i></i><i></i></div>
+          <img class="player-cover" id="player-cover" alt="" decoding="async">
+        </div>
+        <div class="player-main">
+          <div class="player-meta">
+            <span class="player-label">сейчас играет</span>
+            <div class="player-title" id="track-title">—</div>
+            <div class="player-artist" id="track-artist">—</div>
+          </div>
+          <div class="player-bar">
+            <span class="time" id="time-cur">0:00</span>
+            <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Перемотка трека"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" id="progress-fill"></div>
+              <div class="progress-knob" id="progress-knob"></div>
+            </div>
+            <span class="time" id="time-dur">0:00</span>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button class="icon-btn" id="prev-btn" type="button" aria-label="Предыдущий трек">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5h2v14H6zm3.5 7L18 5v14z" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-btn play-btn" id="play-btn" type="button" aria-label="Играть">
+            <svg class="ic-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+          <button class="icon-btn" id="next-btn" type="button" aria-label="Следующий трек">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 5h2v14h-2zM6 5l8.5 7L6 19z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="player-lyrics" id="lyrics" hidden aria-label="Текст трека"></div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <!-- ===== ССЫЛКИ ===== -->
+    <section id="links" class="section">
+      <div class="section-head">
+        <h2>Ссылки</h2>
+        <span class="section-sub">найди меня в сети</span>
+      </div>
+      <div id="links-grid" class="links"></div>
+    </section>
+
+    <footer class="footer">
+      <span id="footer-text"></span>
+      <span class="footer-note">© <span id="year"></span> <span id="footer-name"></span></span>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
